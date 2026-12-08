@@ -17,6 +17,8 @@ PUBLIC_ROUTES = [
     {"method": "POST", "path": "/api/dune/policies/publish", "summary": "Optimistic-locked policy publish"},
     {"method": "POST", "path": "/api/dune/policies/rollback", "summary": "Rollback policy to target version"},
     {"method": "POST", "path": "/api/dune/rank", "summary": "Rank convoy camps with slope scatter & dust lockout"},
+    {"method": "POST", "path": "/api/dune/dispatch", "summary": "Issue verifiable dispatch manifest with partial holds"},
+    {"method": "POST", "path": "/api/dune/dispatch/revoke", "summary": "Revoke an instrument calibration epoch"},
     {"method": "GET", "path": "/api/dune/logs", "summary": "Hash-chained ranking audit log & verification"},
     {"method": "POST", "path": "/api/dune/ndcg", "summary": "Compute NDCG@k, Recall@k, and MRR metrics"},
 ]
@@ -140,6 +142,47 @@ class DuneCampRequestHandler(BaseHTTPRequestHandler):
             slots = body.get("total_slots")
             res = orch.rank_camps(convoy, camps, total_slots=int(slots) if slots is not None else None)
             self._send_json(HTTPStatus.OK, res)
+            return
+
+        if path == "/api/dune/dispatch":
+            convoy = body.get("convoy")
+            camps = body.get("camps")
+            if not isinstance(convoy, dict) or not isinstance(camps, list):
+                self._send_json(
+                    HTTPStatus.BAD_REQUEST,
+                    {"error": "InvalidPayload", "message": "Fields 'convoy' (object) and 'camps' (list) are required"},
+                )
+                return
+            late_readings = body.get("late_readings")
+            revoked = body.get("revoked_calibration_ids") or ()
+            res = orch.build_dispatch_manifest(
+                convoy,
+                camps,
+                late_readings=late_readings if isinstance(late_readings, list) else None,
+                revoke_calibration_ids=[str(c) for c in revoked],
+            )
+            self._send_json(HTTPStatus.OK, res)
+            return
+
+        if path == "/api/dune/dispatch/revoke":
+            calibration_id = body.get("calibration_id")
+            if not calibration_id:
+                self._send_json(
+                    HTTPStatus.BAD_REQUEST,
+                    {"error": "InvalidPayload", "message": "Field 'calibration_id' is required"},
+                )
+                return
+            receipt = orch.dispatch.revoke_calibration(
+                str(calibration_id),
+                reason=str(body.get("reason") or "api-revoke"),
+            )
+            self._send_json(
+                HTTPStatus.OK,
+                {
+                    "revocation": receipt.to_dict(),
+                    "revoked_calibration_ids": orch.dispatch.revoked_calibration_ids,
+                },
+            )
             return
 
         if path == "/api/dune/policies/publish":

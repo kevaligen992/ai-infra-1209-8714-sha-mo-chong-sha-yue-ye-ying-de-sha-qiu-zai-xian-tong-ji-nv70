@@ -6,6 +6,7 @@ from typing import Any, Mapping, Sequence
 
 from dune_camp_rank.bivouac_rank_log import BivouacRankLogService
 from dune_camp_rank.convoy_ctx_prep import ConvoyContextService
+from dune_camp_rank.convoy_ctx_prep.service import clean_desert_text
 from dune_camp_rank.crest_safety_ranker import CrestSafetyRankerService, SafetyRankConfig
 from dune_camp_rank.desert_policy_vault import (
     DesertPolicyVaultService,
@@ -14,6 +15,11 @@ from dune_camp_rank.desert_policy_vault import (
     PolicyRevision,
 )
 from dune_camp_rank.desert_sqlite import DesertSQLiteStore
+from dune_camp_rank.dispatch_manifest import (
+    DispatchManifestConfig,
+    DispatchManifestService,
+    TerrainReading,
+)
 from dune_camp_rank.dune_ndcg_eval import DuneNdcgEvalService
 from dune_camp_rank.dune_ndcg_eval.contracts import parse_eval_samples
 from dune_camp_rank.dunegrade_div_mix import DiversityPolicy, DunegradeDivMixService
@@ -84,6 +90,9 @@ class DuneCampRankingOrchestrator:
         self.reranker = DuststormAgeRerankService(
             FreshnessRerankConfig.from_payload(active.payload, active.config_hash, active.version)
         )
+        self.dispatch = DispatchManifestService(
+            DispatchManifestConfig.from_payload(active.payload, active.config_hash, active.version)
+        )
         self.audit_log = BivouacRankLogService(self.store, initial_config_hash=active.config_hash)
         self.ndcg_eval = DuneNdcgEvalService()
 
@@ -101,6 +110,9 @@ class DuneCampRankingOrchestrator:
         )
         self.reranker.update_config(
             FreshnessRerankConfig.from_payload(revision.payload, revision.config_hash, revision.version)
+        )
+        self.dispatch.update_config(
+            DispatchManifestConfig.from_payload(revision.payload, revision.config_hash, revision.version)
         )
 
     def publish_policy(
@@ -196,6 +208,97 @@ class DuneCampRankingOrchestrator:
             "rerank_result": rerank_res.to_dict(),
             "audit_entry": log_entry.to_dict(),
         }
+
+    def build_dispatch_manifest(
+        self,
+        raw_convoy: Mapping[str, Any],
+        raw_camps: Sequence[Mapping[str, Any]],
+        late_readings: Sequence[Mapping[str, Any]] | None = None,
+        revoke_calibration_ids: Sequence[str] = (),
+        now_utc: int | None = None,
+    ) -> dict[str, Any]:
+        """签发可核查发车单：缺测/校准撤回/险坡营地单独扣下，其余照常放行；
+        提供迟到补测时重新出单，被扣营地证明安全后重新入单。"""
+        active = self.vault.get_active_policy(self.policy_id)
+        if active.config_hash != self.dispatch.active_config_hash:
+            self._sync_downstream_configs(active)
+
+        prep_batch = self.ctx_prep.prepare_batch(raw_convoy, raw_camps)
+
+        cal_by_id: dict[str, str] = {}
+        obs_by_id: dict[str, int] = {}
+        seen_ids: set[str] = set()
+        for item in raw_camps:
+            if not isinstance(item, Mapping):
+                continue
+            cid = clean_desert_text(item.get("camp_id"), fallback="")
+            if not cid or cid in seen_ids:
+                continue
+            seen_ids.add(cid)
+            cal = clean_desert_text(item.get("calibration_id"), fallback="")
+            if cal:
+                cal_by_id[cid] = cal
+            try:
+                obs_by_id[cid] = int(float(item.get("observed_utc")))
+            except (TypeError, ValueError):
+                pass
+
+        readings = [
+            TerrainReading(
+                camp_id=c.camp_id,
+                slip_face_angle=c.slip_face_angle_deg,
+                sand_compaction=c.sand_compaction_kpa,
+                surface_thermal=c.surface_thermal_c,
+                calibration_id=cal_by_id.get(c.camp_id, "CAL-DEFAULT"),
+                observed_utc=obs_by_id.get(c.camp_id, 0),
+            )
+            for c in prep_batch.prepared_camps
+        ]
+        ingest_receipt = self.dispatch.ingest_readings(readings)
+
+        revocations = [
+            self.dispatch.revoke_calibration(cal, reason="dispatch-request").to_dict()
+            for cal in revoke_calibration_ids
+        ]
+
+        manifest = self.dispatch.issue_manifest(prep_batch.convoy.convoy_id, now_utc=now_utc)
+        result: dict[str, Any] = {
+            "storage_mode": self.store.storage_mode,
+            "policy": {
+                "policy_id": active.policy_id,
+                "version": active.version,
+                "status": active.status,
+                "config_hash": active.config_hash,
+            },
+            "convoy_id": prep_batch.convoy.convoy_id,
+            "ingest": ingest_receipt.to_dict(),
+            "revocations": revocations,
+            "manifest": manifest.to_dict(),
+            "verification": self.dispatch.verify_manifest(manifest).to_dict(),
+        }
+
+        latest = manifest
+        if late_readings:
+            late = [
+                TerrainReading.from_mapping(r) for r in late_readings if isinstance(r, Mapping)
+            ]
+            late_receipt = self.dispatch.ingest_readings(late)
+            latest = self.dispatch.issue_manifest(prep_batch.convoy.convoy_id, now_utc=now_utc)
+            result["late_ingest"] = late_receipt.to_dict()
+            result["reissued_manifest"] = latest.to_dict()
+            result["reissued_verification"] = self.dispatch.verify_manifest(latest).to_dict()
+
+        result["chain_verification"] = self.dispatch.verify_chain().to_dict()
+        log_entry = self.audit_log.append_rank_event(
+            convoy_id=prep_batch.convoy.convoy_id,
+            policy_version=active.version,
+            config_hash=active.config_hash,
+            ranked_camp_ids=list(latest.released_camp_ids),
+            excluded_camp_ids=list(latest.held_camp_ids),
+        )
+        result["audit_entry"] = log_entry.to_dict()
+        return result
+
 
     def evaluate_ndcg(self, raw_samples: Sequence[Mapping[str, Any]], k: int = 5) -> dict[str, Any]:
         samples = parse_eval_samples(raw_samples)

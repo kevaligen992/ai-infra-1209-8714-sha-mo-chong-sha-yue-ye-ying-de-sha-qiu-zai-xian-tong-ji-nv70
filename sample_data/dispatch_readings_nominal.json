@@ -1,0 +1,138 @@
+{
+  "convoy": {
+    "convoy_id": "CONVOY-KUQI-07",
+    "lead_callsign": "SAND-FOX-2",
+    "wheelbase_mm": 2920,
+    "tire_beadlock_psi": 12.5,
+    "skill_grade": "INTERMEDIATE_CREST",
+    "solar_elevation_deg": 33.0,
+    "target_window_start_utc": 1767268800,
+    "target_window_end_utc": 1767283200,
+    "min_visibility_m": 450.0
+  },
+  "camps": [
+    {
+      "camp_id": "CAMP-R01",
+      "camp_name": "Qira Oasis Fringe",
+      "dune_grade": "beginner_pan",
+      "basin_morph": "interdune_sabkha",
+      "slip_face_angle_deg": 24.0,
+      "sand_compaction_kpa": 360.0,
+      "surface_thermal_c": 41.0,
+      "raw_logit": 2.6,
+      "telemetry_age_min": 12.0,
+      "calibration_id": "CAL-2026Q2-A",
+      "observed_utc": 1767250800
+    },
+    {
+      "camp_id": "CAMP-R02",
+      "camp_name": "Barchan Saddle Post",
+      "dune_grade": "moderate_ridge",
+      "basin_morph": "barchan_hollow",
+      "slip_face_angle_deg": 27.5,
+      "sand_compaction_kpa": 340.0,
+      "surface_thermal_c": 44.0,
+      "raw_logit": 2.9,
+      "telemetry_age_min": 18.0,
+      "calibration_id": "CAL-2026Q2-A",
+      "observed_utc": 1767251600
+    },
+    {
+      "camp_id": "CAMP-R03",
+      "camp_name": "Niya River Terrace",
+      "dune_grade": "moderate_ridge",
+      "basin_morph": "transverse_saddle",
+      "slip_face_angle_deg": 30.0,
+      "sand_compaction_kpa": 320.0,
+      "surface_thermal_c": 47.0,
+      "raw_logit": 3.1,
+      "telemetry_age_min": 25.0,
+      "calibration_id": "CAL-2026Q2-A",
+      "observed_utc": 1767252200
+    },
+    {
+      "camp_id": "CAMP-R04",
+      "camp_name": "Keriya Salt Bench",
+      "dune_grade": "beginner_pan",
+      "basin_morph": "interdune_sabkha",
+      "slip_face_angle_deg": 22.0,
+      "sand_compaction_kpa": 375.0,
+      "surface_thermal_c": 39.0,
+      "raw_logit": 2.4,
+      "telemetry_age_min": 9.0,
+      "calibration_id": "CAL-2026Q2-A",
+      "observed_utc": 1767253000
+    },
+    {
+      "camp_id": "CAMP-R05",
+      "camp_name": "Yutian Leeward Flat",
+      "dune_grade": "moderate_ridge",
+      "basin_morph": "star_lee",
+      "slip_face_angle_deg": 28.5,
+      "sand_compaction_kpa": 330.0,
+      "surface_thermal_c": 45.5,
+      "raw_logit": 2.8,
+      "telemetry_age_min": 15.0,
+      "calibration_id": "CAL-2026Q2-A",
+      "observed_utc": 1767253600
+    },
+    {
+      "camp_id": "CAMP-LEGACY-03",
+      "camp_name": "Old Survey Cairn Hollow",
+      "dune_grade": "moderate_ridge",
+      "basin_morph": "barchan_hollow",
+      "slip_face_angle_deg": 26.0,
+      "sand_compaction_kpa": 345.0,
+      "surface_thermal_c": 43.0,
+      "raw_logit": 2.7,
+      "telemetry_age_min": 61.0,
+      "calibration_id": "CAL-LEGACY-09",
+      "observed_utc": 1767100000
+    },
+    {
+      "camp_id": "CAMP-STEEP-07",
+      "camp_name": "Razorback Slipface Wall",
+      "dune_grade": "steep_slipface",
+      "basin_morph": "transverse_saddle",
+      "slip_face_angle_deg": 52.0,
+      "sand_compaction_kpa": 210.0,
+      "surface_thermal_c": 68.0,
+      "raw_logit": 3.6,
+      "telemetry_age_min": 20.0,
+      "calibration_id": "CAL-2026Q2-A",
+      "observed_utc": 1767254000
+    },
+    {
+      "camp_id": "CAMP-RIDGE-09",
+      "camp_name": "Remote Knife-Edge Ridge",
+      "dune_grade": "star_crest",
+      "basin_morph": "star_lee",
+      "slip_face_angle_deg": null,
+      "sand_compaction_kpa": null,
+      "surface_thermal_c": null,
+      "raw_logit": 3.3,
+      "telemetry_age_min": 95.0,
+      "calibration_id": "CAL-2026Q2-A",
+      "observed_utc": 0
+    }
+  ],
+  "revoked_calibration_ids": ["CAL-LEGACY-09"],
+  "late_readings": [
+    {
+      "camp_id": "CAMP-RIDGE-09",
+      "slip_face_angle": 25.0,
+      "sand_compaction": 350.0,
+      "surface_thermal": 42.5,
+      "calibration_id": "CAL-2026Q2-B",
+      "observed_utc": 1767260400
+    },
+    {
+      "camp_id": "CAMP-LEGACY-03",
+      "slip_face_angle": 26.2,
+      "sand_compaction": 344.0,
+      "surface_thermal": 43.2,
+      "calibration_id": "CAL-2026Q2-B",
+      "observed_utc": 1767261000
+    }
+  ]
+}

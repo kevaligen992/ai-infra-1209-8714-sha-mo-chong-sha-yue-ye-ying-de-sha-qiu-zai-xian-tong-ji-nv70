@@ -12,13 +12,14 @@
 
 ```
 convoy_ctx_prep ──▶ sandslope_welford_norm ──▶ crest_safety_ranker ──▶ dunegrade_div_mix ──▶ duststorm_age_rerank
-                                                       ▲                                              ▲
-                                                       │          (config_hash 缓存失效广播)           │
-                                              desert_policy_vault ────────────────────────────────────┼──▶ bivouac_rank_log
-                                                                                                           dune_ndcg_eval
+       │                                             ▲                                              ▲
+       │                                             │          (config_hash 缓存失效广播)           │
+       │                                    desert_policy_vault ────────────────────────────────────┼──▶ bivouac_rank_log
+       │                                                                                            │    dune_ndcg_eval
+       └────────────────────────────────────────────────────────────────────────────────────▶ dispatch_manifest
 ```
 
-顶层 `pipeline.py` 负责装配八个模块的服务实例并将 `crest_safety_ranker`、`duststorm_age_rerank` 与 `bivouac_rank_log` 注册为 `desert_policy_vault` 的失效订阅者；各功能子包之间严禁反向依赖或跨私有文件穿透，仅通过公开 `contracts.py` 与 `service.py` 交互。
+顶层 `pipeline.py` 负责装配九个模块的服务实例并将 `crest_safety_ranker`、`duststorm_age_rerank` 与 `bivouac_rank_log` 注册为 `desert_policy_vault` 的失效订阅者；`dunegrade_div_mix` 与 `dispatch_manifest` 由编排器在策略发布/回滚时显式同步配置。各功能子包之间严禁反向依赖或跨私有文件穿透，仅通过公开 `contracts.py` 与 `service.py` 交互。
 
 ## 3. 核心算法与数值稳定性策略
 
@@ -26,6 +27,9 @@ convoy_ctx_prep ──▶ sandslope_welford_norm ──▶ crest_safety_ranker �
 - **平移 LogSumExp 与批不变精排**：对加权 logit 序列提取最大值 `m` 后计算 `exp(z - m)` 与 `m + log(sum(exp))`，在 `±500` 量级输入下保持概率和恒为 `1.0`；同时通过按 `camp_id` 规范排序的规约求和与单条无关上下文打分公式，确保单条打分与批内打分一致且不受输入排列顺序扰动。
 - **Hamilton 最大余额配额与滑动窗打散**：先按整数槽位分配 `floor(K * r_i)` 并依余数降序分配余票，若某坡度等级库存不足则按同规则二次守恒重分配；随后在滑动窗口内约束同坡度等级与同盆地地貌的连续出现次数。
 - **扬沙半开区间与新鲜度重排**：统一以 `[start_utc, end_utc)` 判断扬沙阵风窗与车队驻营区间 `[c_start, c_end)` 是否相交（`max(w_s, c_s) < min(w_e, c_e)`），边界相接不误杀，内部重叠必剔除，并按半衰期计算观测新鲜度分。
+- **发车单仿射不变判定**：发车单的名次与放行结论只依赖 z 分数及其组合（复合负荷、放行分），地形仪换单位（`x' = a*x`）或挪零点（`x' = x + b`）后 `z = (x - mean) / std` 保持不变；零方差退化判据采用相对量程 `std <= rel_var_eps * (max - min)` 而非绝对阈值，避免换单位后改判。出单时对当前全部读数按 `camp_id` 规范序单遍扫描求统计量，因此读数分批或整批送达的结论逐位一致。
+- **校准撤回拦截与部分扣下**：读数按 `calibration_id` 归属校准周期，撤回登记在出单时逐营生效——受影响营地的旧结论转为 `HELD(CALIBRATION_REVOKED)` 不得发出，其余营地照常放行；缺测通道（`READING_MISSING`）与险坡（`HAZARDOUS_SLOPE_HOLD`）同样只扣单营。迟到补测覆盖旧读数后重新出单，`HELD → RELEASED` 迁移记入 `reinstated_camp_ids`。
+- **增量引擎与性能预算**：`DispatchManifestService` 的 `ingest_readings` 仅做 O(批大小) 登记，出单一次 O(n log n)；参照基线 `NaiveDispatchProcessor` 每批到达即对全部累积读数重算并重建完整发车单（O(批次数 × 总量)）。两引擎共用同一判定与条目构建纯函数，十万条读数下结论逐位一致，耗时降两成以上、峰值内存不超基线 1.5 倍（`scripts/bench_dispatch_manifest.py` 可复现）。
 
 ## 4. 状态持久化、容错与并发控制
 

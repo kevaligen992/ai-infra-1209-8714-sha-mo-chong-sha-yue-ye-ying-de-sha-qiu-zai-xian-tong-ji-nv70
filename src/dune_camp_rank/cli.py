@@ -37,6 +37,10 @@ def build_parser() -> argparse.ArgumentParser:
     rank_p.add_argument("--slots", type=int, default=None, help="Override diversity target slots")
     rank_p.add_argument("--export-log", default=None, help="Atomic JSON export path for audit log")
 
+    disp_p = sub.add_parser("dispatch", help="Issue verifiable dispatch manifest with partial holds")
+    disp_p.add_argument("--input", required=True, help="Input convoy, camps & optional late_readings JSON file")
+    disp_p.add_argument("--export", default=None, help="Atomic JSON export path for issued manifests")
+
     pol_p = sub.add_parser("policy", help="Inspect, publish, or rollback ranking policies")
     pol_sub = pol_p.add_subparsers(dest="policy_action", required=True)
 
@@ -93,6 +97,20 @@ def main(argv: Sequence[str] | None = None) -> int:
             )
             if args.export_log:
                 receipt = orch.audit_log.export_atomic_json(args.export_log)
+                result["export_receipt"] = receipt.to_dict()
+            _emit_json(result)
+            return 0
+
+        if args.command == "dispatch":
+            data = _read_json_file(args.input)
+            result = orch.build_dispatch_manifest(
+                data.get("convoy") or {},
+                data.get("camps") or [],
+                late_readings=data.get("late_readings"),
+                revoke_calibration_ids=data.get("revoked_calibration_ids") or (),
+            )
+            if args.export:
+                receipt = orch.dispatch.export_manifest_json(args.export)
                 result["export_receipt"] = receipt.to_dict()
             _emit_json(result)
             return 0
