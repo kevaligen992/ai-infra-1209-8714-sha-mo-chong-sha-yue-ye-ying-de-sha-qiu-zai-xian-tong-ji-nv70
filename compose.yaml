@@ -1,0 +1,19 @@
+services:
+  dune-camp-rank:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "21714:8000"
+    environment:
+      DUNE_RANK_HOST: "0.0.0.0"
+      DUNE_RANK_PORT: "8000"
+      DUNE_DB_PATH: "/app/data/dune_bivouac.sqlite"
+      DUNE_CONFIG_DIR: "/app/configs"
+      DUNE_EXPORT_DIR: "/app/exports"
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=2)"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 5s

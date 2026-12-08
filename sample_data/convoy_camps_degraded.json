@@ -1,0 +1,93 @@
+{
+  "convoy": {
+    "convoy_id": "\ufeffＣＯＮＶＯＹ\u200b-DIRTY-０９🏜️",
+    "lead_callsign": "ＳＡＮＤ\u200c-FOX🚙",
+    "wheelbase_mm": "４２５０",
+    "tire_beadlock_psi": 4.5,
+    "skill_grade": "UNKNOWN_GRADE",
+    "solar_elevation_deg": 6.5,
+    "target_window_start_utc": 1767268800,
+    "target_window_end_utc": 1767283200,
+    "min_visibility_m": 450.0
+  },
+  "camps": [
+    {
+      "camp_id": "\ufeffCAMP\u200b-D01",
+      "camp_name": "Ｇｅｏｄｅｔｉｃ\u200d Crest １🏜️",
+      "dune_grade": "steep_slipface",
+      "basin_morph": "transverse_saddle",
+      "slip_face_angle_deg": 100028.15,
+      "sand_compaction_kpa": 310.0,
+      "surface_thermal_c": 35.0,
+      "raw_logit": 500.0,
+      "telemetry_age_min": -15.0,
+      "dust_windows": []
+    },
+    {
+      "camp_id": "CAMP-D02",
+      "camp_name": "Geodetic Crest 2",
+      "dune_grade": "moderate_ridge",
+      "basin_morph": "barchan_hollow",
+      "slip_face_angle_deg": 100028.45,
+      "sand_compaction_kpa": 310.0,
+      "surface_thermal_c": 35.0,
+      "raw_logit": -500.0,
+      "telemetry_age_min": 65.0,
+      "dust_windows": []
+    },
+    {
+      "camp_id": "CAMP-D03",
+      "camp_name": "Exact Boundary Storm Camp",
+      "dune_grade": "beginner_pan",
+      "basin_morph": "interdune_sabkha",
+      "slip_face_angle_deg": 100028.30,
+      "sand_compaction_kpa": 310.0,
+      "surface_thermal_c": 35.0,
+      "raw_logit": 12.0,
+      "telemetry_age_min": 30.0,
+      "dust_windows": [
+        {
+          "window_id": "DW-BOUNDARY-START",
+          "start_utc": 1767283200,
+          "end_utc": 1767290400,
+          "peak_pm10_ugm3": 850.0,
+          "visibility_m": 150.0,
+          "severity": "SEVERE"
+        }
+      ]
+    },
+    {
+      "camp_id": "CAMP-D04",
+      "camp_name": "One-Second Overlap Storm Camp",
+      "dune_grade": "star_crest",
+      "basin_morph": "star_lee",
+      "slip_face_angle_deg": 100028.60,
+      "sand_compaction_kpa": 310.0,
+      "surface_thermal_c": 35.0,
+      "raw_logit": 498.0,
+      "telemetry_age_min": 10.0,
+      "dust_windows": [
+        {
+          "window_id": "DW-1SEC-OVERLAP",
+          "start_utc": 1767283199,
+          "end_utc": 1767286800,
+          "peak_pm10_ugm3": 790.0,
+          "visibility_m": 190.0,
+          "severity": "SEVERE"
+        }
+      ]
+    },
+    {
+      "camp_id": "CAMP-D05",
+      "camp_name": "Corrupt Sensor Camp",
+      "dune_grade": "moderate_ridge",
+      "basin_morph": "barchan_hollow",
+      "slip_face_angle_deg": "NaN",
+      "sand_compaction_kpa": 310.0,
+      "surface_thermal_c": "inf",
+      "raw_logit": 1.5,
+      "telemetry_age_min": 900.0,
+      "dust_windows": []
+    }
+  ]
+}

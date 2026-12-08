@@ -1,0 +1,37 @@
+{
+  "k": 5,
+  "queries": [
+    {
+      "query_id": "Q-NOMINAL-TENG",
+      "predicted_camp_ids": ["CAMP-A03", "CAMP-A04", "CAMP-A02", "CAMP-A01", "CAMP-A06"],
+      "relevance_grades": {
+        "CAMP-A03": 3.0,
+        "CAMP-A02": 2.0,
+        "CAMP-A04": 2.0,
+        "CAMP-A01": 1.0,
+        "CAMP-A06": 1.0
+      }
+    },
+    {
+      "query_id": "Q-EMPTY-REL",
+      "predicted_camp_ids": ["CAMP-A01", "CAMP-A02"],
+      "relevance_grades": {}
+    },
+    {
+      "query_id": "Q-EMPTY-PRED",
+      "predicted_camp_ids": [],
+      "relevance_grades": {
+        "CAMP-A01": 2.0,
+        "CAMP-A03": 3.0
+      }
+    },
+    {
+      "query_id": "Q-ALL-NEG",
+      "predicted_camp_ids": ["CAMP-A05", "CAMP-A07"],
+      "relevance_grades": {
+        "CAMP-A05": 0.0,
+        "CAMP-A07": -1.0
+      }
+    }
+  ]
+}

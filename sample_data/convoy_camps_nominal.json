@@ -1,0 +1,129 @@
+{
+  "convoy": {
+    "convoy_id": "CONVOY-BADAIN-ALPHA",
+    "lead_callsign": "DUNE-HAWK-1",
+    "wheelbase_mm": 2880,
+    "tire_beadlock_psi": 11.5,
+    "skill_grade": "EXPERT_SLIPFACE",
+    "solar_elevation_deg": 28.5,
+    "target_window_start_utc": 1767268800,
+    "target_window_end_utc": 1767283200,
+    "min_visibility_m": 450.0
+  },
+  "camps": [
+    {
+      "camp_id": "CAMP-A01",
+      "camp_name": "Bilutu Oasis Skirt",
+      "dune_grade": "beginner_pan",
+      "basin_morph": "interdune_sabkha",
+      "slip_face_angle_deg": 10.5,
+      "sand_compaction_kpa": 430.0,
+      "surface_thermal_c": 27.5,
+      "raw_logit": 2.15,
+      "telemetry_age_min": 14.0,
+      "dust_windows": []
+    },
+    {
+      "camp_id": "CAMP-A02",
+      "camp_name": "Barchan Horn Shelf",
+      "dune_grade": "moderate_ridge",
+      "basin_morph": "barchan_hollow",
+      "slip_face_angle_deg": 22.1,
+      "sand_compaction_kpa": 350.0,
+      "surface_thermal_c": 32.0,
+      "raw_logit": 3.25,
+      "telemetry_age_min": 22.0,
+      "dust_windows": [
+        {
+          "window_id": "DW-EXACT-END",
+          "start_utc": 1767261600,
+          "end_utc": 1767268800,
+          "peak_pm10_ugm3": 710.0,
+          "visibility_m": 220.0,
+          "severity": "SEVERE"
+        }
+      ]
+    },
+    {
+      "camp_id": "CAMP-A03",
+      "camp_name": "Crimson Slipface Bowl",
+      "dune_grade": "steep_slipface",
+      "basin_morph": "transverse_saddle",
+      "slip_face_angle_deg": 31.8,
+      "sand_compaction_kpa": 280.0,
+      "surface_thermal_c": 37.2,
+      "raw_logit": 3.80,
+      "telemetry_age_min": 9.0,
+      "dust_windows": []
+    },
+    {
+      "camp_id": "CAMP-A04",
+      "camp_name": "Gobi Star Ridge",
+      "dune_grade": "star_crest",
+      "basin_morph": "star_lee",
+      "slip_face_angle_deg": 33.9,
+      "sand_compaction_kpa": 255.0,
+      "surface_thermal_c": 39.4,
+      "raw_logit": 3.45,
+      "telemetry_age_min": 31.0,
+      "dust_windows": []
+    },
+    {
+      "camp_id": "CAMP-A05",
+      "camp_name": "Windy Basin Pocket",
+      "dune_grade": "moderate_ridge",
+      "basin_morph": "barchan_hollow",
+      "slip_face_angle_deg": 20.4,
+      "sand_compaction_kpa": 365.0,
+      "surface_thermal_c": 31.1,
+      "raw_logit": 4.10,
+      "telemetry_age_min": 5.0,
+      "dust_windows": [
+        {
+          "window_id": "DW-ACTIVE-STORM",
+          "start_utc": 1767272400,
+          "end_utc": 1767279600,
+          "peak_pm10_ugm3": 1150.0,
+          "visibility_m": 120.0,
+          "severity": "SEVERE"
+        }
+      ]
+    },
+    {
+      "camp_id": "CAMP-A06",
+      "camp_name": "West Salt Flat Camp",
+      "dune_grade": "beginner_pan",
+      "basin_morph": "interdune_sabkha",
+      "slip_face_angle_deg": 9.8,
+      "sand_compaction_kpa": 445.0,
+      "surface_thermal_c": 26.8,
+      "raw_logit": 2.40,
+      "telemetry_age_min": 18.0,
+      "dust_windows": []
+    },
+    {
+      "camp_id": "CAMP-A07",
+      "camp_name": "Saddle Leeward Bench",
+      "dune_grade": "steep_slipface",
+      "basin_morph": "transverse_saddle",
+      "slip_face_angle_deg": 30.2,
+      "sand_compaction_kpa": 295.0,
+      "surface_thermal_c": 36.1,
+      "raw_logit": 3.05,
+      "telemetry_age_min": 42.0,
+      "dust_windows": []
+    },
+    {
+      "camp_id": "CAMP-A08",
+      "camp_name": "Yindun Crest Terrace",
+      "dune_grade": "moderate_ridge",
+      "basin_morph": "star_lee",
+      "slip_face_angle_deg": 23.6,
+      "sand_compaction_kpa": 335.0,
+      "surface_thermal_c": 33.4,
+      "raw_logit": 2.95,
+      "telemetry_age_min": 20.0,
+      "dust_windows": []
+    }
+  ]
+}

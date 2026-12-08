@@ -1,0 +1,28 @@
+{
+  "policy_id": "badain_maritime_dune_v1",
+  "version": 1,
+  "status": "ACTIVE",
+  "actor": "expedition-control",
+  "comment": "Initial desert expedition ranking & dust-storm lockout policy",
+  "payload": {
+    "temperature": 1.15,
+    "terrain_penalty_weight": 0.42,
+    "beadlock_bonus_weight": 0.28,
+    "glare_penalty_weight": 0.18,
+    "logit_clip": 500.0,
+    "window_size": 3,
+    "max_consecutive_grade": 1,
+    "max_consecutive_basin": 2,
+    "total_slots": 8,
+    "grade_targets": {
+      "beginner_pan": 0.25,
+      "moderate_ridge": 0.35,
+      "steep_slipface": 0.25,
+      "star_crest": 0.15
+    },
+    "half_life_minutes": 90.0,
+    "min_visibility_m": 450.0,
+    "stale_cutoff_minutes": 720.0,
+    "freshness_weight": 0.30
+  }
+}

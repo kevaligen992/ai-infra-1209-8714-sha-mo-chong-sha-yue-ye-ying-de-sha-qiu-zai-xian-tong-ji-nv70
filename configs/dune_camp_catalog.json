@@ -1,0 +1,94 @@
+{
+  "catalog_id": "tengger_badain_corridor_2026",
+  "default_convoy": {
+    "convoy_id": "CONVOY-RED-ORYX-09",
+    "lead_callsign": "FALCON-LEAD",
+    "wheelbase_mm": 2850,
+    "tire_beadlock_psi": 12.5,
+    "skill_grade": "INTERMEDIATE_CREST",
+    "solar_elevation_deg": 24.0,
+    "target_window_start_utc": 1767268800,
+    "target_window_end_utc": 1767283200,
+    "min_visibility_m": 450.0
+  },
+  "camps": [
+    {
+      "camp_id": "CAMP-PAN-01",
+      "camp_name": "Sabkha Mirror Pan",
+      "dune_grade": "beginner_pan",
+      "basin_morph": "interdune_sabkha",
+      "slip_face_angle_deg": 11.2,
+      "sand_compaction_kpa": 410.0,
+      "surface_thermal_c": 29.4,
+      "raw_logit": 2.45,
+      "telemetry_age_min": 18.0,
+      "dust_windows": []
+    },
+    {
+      "camp_id": "CAMP-RIDGE-02",
+      "camp_name": "Crescent Ridge Hollow",
+      "dune_grade": "moderate_ridge",
+      "basin_morph": "barchan_hollow",
+      "slip_face_angle_deg": 22.8,
+      "sand_compaction_kpa": 340.0,
+      "surface_thermal_c": 34.1,
+      "raw_logit": 3.12,
+      "telemetry_age_min": 25.0,
+      "dust_windows": [
+        {
+          "window_id": "DW-02A",
+          "start_utc": 1767261600,
+          "end_utc": 1767268800,
+          "peak_pm10_ugm3": 680.0,
+          "visibility_m": 260.0,
+          "severity": "WARNING"
+        }
+      ]
+    },
+    {
+      "camp_id": "CAMP-SLIP-03",
+      "camp_name": "Red Slipface Saddle",
+      "dune_grade": "steep_slipface",
+      "basin_morph": "transverse_saddle",
+      "slip_face_angle_deg": 31.5,
+      "sand_compaction_kpa": 275.0,
+      "surface_thermal_c": 38.6,
+      "raw_logit": 3.40,
+      "telemetry_age_min": 12.0,
+      "dust_windows": []
+    },
+    {
+      "camp_id": "CAMP-STAR-04",
+      "camp_name": "North Star Leeward Bowl",
+      "dune_grade": "star_crest",
+      "basin_morph": "star_lee",
+      "slip_face_angle_deg": 34.2,
+      "sand_compaction_kpa": 245.0,
+      "surface_thermal_c": 41.0,
+      "raw_logit": 2.98,
+      "telemetry_age_min": 40.0,
+      "dust_windows": []
+    },
+    {
+      "camp_id": "CAMP-RIDGE-05",
+      "camp_name": "East Barchan Pocket",
+      "dune_grade": "moderate_ridge",
+      "basin_morph": "barchan_hollow",
+      "slip_face_angle_deg": 21.0,
+      "sand_compaction_kpa": 355.0,
+      "surface_thermal_c": 33.0,
+      "raw_logit": 2.75,
+      "telemetry_age_min": 30.0,
+      "dust_windows": [
+        {
+          "window_id": "DW-05A",
+          "start_utc": 1767272400,
+          "end_utc": 1767279600,
+          "peak_pm10_ugm3": 920.0,
+          "visibility_m": 180.0,
+          "severity": "SEVERE"
+        }
+      ]
+    }
+  ]
+}
